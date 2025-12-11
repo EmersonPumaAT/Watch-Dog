@@ -1,0 +1,43 @@
+# Configuración de detección de anomalías
+detection:
+  # Año a analizar
+  default_year: 2024
+  
+  # Configuración de Isolation Forest
+  isolation_forest:
+    contamination: 0.1  # Proporción esperada de anomalías (ajustable)
+    random_state: 42
+    n_estimators: 100
+  
+  # Umbral de alerta (porcentaje de anomalía)
+  # Valores más bajos = más sensible (detecta más anomalías)
+  # Valores más altos = menos sensible (solo anomalías muy extremas)
+  alert_threshold: 0.15  # Por defecto, alertar si score < 0.15
+  
+  # Campos a analizar para detección de anomalías
+  features:
+    - curCredit
+    - curDebit
+    - accountID
+    - officeId
+  
+  # Campo de fecha para agrupación mensual
+  date_column: "dtmDate"
+  
+  # Campos para identificar registros únicos
+  tracking_fields:
+    - rep_GLSourceID
+    - dtmDate
+    - curCredit
+    - curDebit
+    - accountNumber
+    - strDescription
+    - strTransactionID
+  
+  # Usuarios a notificar (configurar según tu sistema)
+  alert_users:
+    - email: "admin@example.com"
+      name: "Administrador"
+    - email: "finance@example.com"
+      name: "Equipo Finanzas"
+
